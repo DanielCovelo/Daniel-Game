@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Games - Jogos Gratuitos Online</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gamepad"></i>
+                Daniel Games
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#all-games" class="nav-link">Todos os Jogos</a></li>
+                <li><a href="#categories" class="nav-link">Categorias</a></li>
+                <li><a href="#contact" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Jogue Gratuitamente Online</h1>
+            <p class="hero-subtitle">Centenas de jogos HTML5 gratuitos para jogar diretamente no seu navegador</p>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar jogos...">
+                    <button class="search-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jogos em Destaque -->
+    <section id="featured" class="featured-games">
+        <div class="container">
+            <h2 class="section-title">Jogos em Destaque</h2>
+            <div class="featured-grid">
+                <div class="featured-card main-featured" onclick="openGame('kingdom-of-pixels')">
+                    <div class="featured-image">
+                        <img src="https://img.itch.zone/aW1nLzE0MzI5MzI3LnBuZw==/315x250%23c/uxYNfD.png" alt="Kingdom of Pixels - 2D MOBA">
+                    </div>
+                    <div class="featured-overlay">
+                        <div class="featured-content">
+                            <h3>Kingdom of Pixels - 2D MOBA</h3>
+                            <p>Desafie seus oponentes neste MOBA 2D único</p>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                                Jogar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-card" onclick="openGame('poom')">
+                    <div class="featured-image">
+                        <img src="https://img.itch.zone/aW1nLzU5NzU5NzEucG5n/315x250%23c/9ypZ7.png" alt="POOM">
+                    </div>
+                    <div class="featured-overlay">
+                        <div class="featured-content">
+                            <h3>POOM</h3>
+                            <p>DOOM reinventado para PICO-8</p>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                                Jogar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-card" onclick="openGame('galactic-wars')">
+                    <div class="featured-image">
+                        <img src="https://img.itch.zone/aW1nLzE0MzI5MzI3LnBuZw==/315x250%23c/uxYNfD.png" alt="Galactic Wars">
+                    </div>
+                    <div class="featured-overlay">
+                        <div class="featured-content">
+                            <h3>Galactic Wars</h3>
+                            <p>Batalha espacial 8bit épica</p>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                                Jogar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Todos os Jogos -->
+    <section id="all-games" class="all-games">
+        <div class="container">
+            <h2 class="section-title">Todos os Jogos</h2>
+            
+            <!-- Filtros -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="moba">MOBA</button>
+                <button class="filter-btn" data-category="fps">FPS</button>
+                <button class="filter-btn" data-category="strategy">Estratégia</button>
+                <button class="filter-btn" data-category="adventure">Aventura</button>
+                <button class="filter-btn" data-category="arcade">Arcade</button>
+                <button class="filter-btn" data-category="puzzle">Puzzle</button>
+            </div>
+
+            <!-- Grid de Jogos -->
+            <div class="games-grid" id="gamesGrid">
+                <!-- Os jogos serão carregados dinamicamente via JavaScript -->
+            </div>
+
+            <!-- Carregar Mais -->
+            <div class="load-more">
+                <button class="load-more-btn">Carregar Mais Jogos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">Categorias</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="moba">
+                    <div class="category-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>MOBA</h3>
+                    <p>Batalhas online multiplayer</p>
+                    <span class="game-count">8 jogos</span>
+                </div>
+                <div class="category-card" data-category="fps">
+                    <div class="category-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>FPS</h3>
+                    <p>Tiro em primeira pessoa</p>
+                    <span class="game-count">12 jogos</span>
+                </div>
+                <div class="category-card" data-category="strategy">
+                    <div class="category-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <h3>Estratégia</h3>
+                    <p>Use sua mente para vencer</p>
+                    <span class="game-count">10 jogos</span>
+                </div>
+                <div class="category-card" data-category="adventure">
+                    <div class="category-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3>Aventura</h3>
+                    <p>Explore mundos incríveis</p>
+                    <span class="game-count">15 jogos</span>
+                </div>
+                <div class="category-card" data-category="arcade">
+                    <div class="category-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Arcade</h3>
+                    <p>Clássicos jogos de arcade</p>
+                    <span class="game-count">18 jogos</span>
+                </div>
+                <div class="category-card" data-category="puzzle">
+                    <div class="category-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Puzzle</h3>
+                    <p>Desafie sua mente</p>
+                    <span class="game-count">15 jogos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Fale Conosco</h3>
+                    <p>Tem alguma sugestão de jogo ou encontrou algum problema? Entre em contato conosco!</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contato@gamecatalog.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+55 (11) 99999-9999</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>São Paulo, SP - Brasil</span>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        GameCatalog
+                    </div>
+                    <p>A melhor plataforma de jogos HTML5 gratuitos. Jogue diretamente no seu navegador sem downloads!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Jogos</h4>
+                    <ul>
+                        <li><a href="#all-games">Todos os Jogos</a></li>
+                        <li><a href="#categories">Categorias</a></li>
+                        <li><a href="#">Novos Jogos</a></li>
+                        <li><a href="#">Populares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#contact">Contato</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Reportar Bug</a></li>
+                        <li><a href="#">Sugerir Jogo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">DMCA</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Daniel Covelo 6°B. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal do Jogo -->
+    <div id="gameModal" class="game-modal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h3 id="gameTitle">Nome do Jogo</h3>
+                <button class="close-game" onclick="closeGame()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="game-container">
+                <iframe id="gameFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="game-controls">
+                <button class="fullscreen-btn" onclick="toggleFullscreen()">
+                    <i class="fas fa-expand"></i>
+                    Tela Cheia
+                </button>
+                <button class="restart-btn" onclick="restartGame()">
+                    <i class="fas fa-redo"></i>
+                    Reiniciar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
